@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#be123c" />
+  <title>Un espacio chiquito para mi amor bonito ❤️</title>
+
+  <style>
+    /* ========================================================================
+       ESTILOS MOBILE-FIRST ROMÁNTICOS Y ACOGEDORES
+       ======================================================================== */
+    :root {
+      --rose-50: #fff1f2;
+      --rose-100: #ffe4e6;
+      --rose-200: #fecdd3;
+      --rose-400: #fb7185;
+      --rose-500: #f43f5e;
+      --rose-600: #e11d48;
+      --rose-700: #be123c;
+      --cream: #fffaf5;
+      --warm-border: #f2cfd5;
+      --gold: #d99b26;
+      --ink: #3b232a;
+      --ink-soft: #6f4c55;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #27412c;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      color: var(--ink);
+      touch-action: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ---- CANVAS PRINCIPAL ---- */
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100dvh;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    /* ========================================================================
+       PANTALLA DE INICIO ROMÁNTICA
+       ======================================================================== */
+    #startScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(16px + var(--safe-top)) 16px calc(16px + var(--safe-bottom));
+      background: radial-gradient(circle at 50% 30%, rgba(255, 241, 242, 0.32), rgba(45, 20, 30, 0.64));
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    #startScreen.fade-out {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    .start-card {
+      width: 100%;
+      max-width: min(410px, calc(100vw - 24px));
+      max-height: 92dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: linear-gradient(165deg, rgba(255, 250, 245, 0.96), rgba(255, 241, 244, 0.95));
+      border: 2px solid var(--warm-border);
+      border-radius: 26px;
+      padding: 20px 16px 18px;
+      text-align: center;
+      box-shadow:
+        0 20px 50px rgba(45, 14, 24, 0.38),
+        inset 0 0 0 4px rgba(255, 255, 255, 0.72);
+      position: relative;
+    }
+
+    .start-emblem {
+      font-size: 32px;
+      line-height: 1;
+      margin-bottom: 6px;
+      animation: floatGentle 2.8s ease-in-out infinite;
+    }
+
+    .start-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rose-700);
+      background: var(--rose-100);
+      border: 1px solid var(--rose-200);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    #startTitle {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      color: #881337;
+    }
+
+    #startMessage {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    #startSign {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 0.86rem;
+      color: var(--rose-600);
+      margin-bottom: 14px;
+    }
+
+    .picker-section {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #f5d8de;
+      border-radius: 18px;
+      padding: 10px 12px;
+      margin-bottom: 11px;
+      text-align: left;
+    }
+
+    .picker-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--rose-700);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 7px;
+      display: block;
+    }
+
+    .picker-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .chip-btn {
+      min-width: 0;
+      border: 1.5px solid #f0cfd6;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chip-btn.active {
+      background: linear-gradient(135deg, var(--rose-500), var(--rose-600));
+      color: #fff;
+      border-color: var(--rose-600);
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28);
+    }
+
+    .chibi-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed #f2cfd5;
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+    }
+
+    .swatch-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1.5px #d4b0b8;
+      cursor: pointer;
+    }
+
+    .swatch.active {
+      box-shadow: 0 0 0 2.5px var(--rose-600);
+      transform: scale(1.12);
+    }
+
+    .btn-start-main {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 15px 18px;
+      margin-top: 4px;
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.36);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-start-main:active {
+      transform: scale(0.97);
+    }
+
+    .btn-start-sub {
+      background: transparent;
+      border: none;
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      margin-top: 9px;
+      padding: 4px 10px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* ========================================================================
+       HUD SUPERIOR COMPACTO (MÓVIL)
+       ======================================================================== */
+    #hud {
+      position: fixed;
+      top: calc(12px + var(--safe-top));
+      left: 12px;
+      right: 12px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+      position: relative;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 250, 245, 0.92);
+      border: 1.8px solid var(--warm-border);
+      color: #881337;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(40, 16, 22, 0.22);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+    }
+
+    .hud-pill .hint-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: var(--rose-100);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .hud-pill.bump {
+      animation: popScale 0.45s ease;
+    }
+
+    .hud-icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.8px solid var(--warm-border);
+      background: rgba(255, 250, 245, 0.92);
+      box-shadow: 0 6px 16px rgba(40, 16, 22, 0.22);
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .hud-icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    #volumePopover {
+      position: absolute;
+      top: 50px;
+      right: 0;
+      width: 210px;
+      background: rgba(255, 250, 245, 0.97);
+      border: 1.8px solid var(--warm-border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 12px 30px rgba(35, 14, 22, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #volumePopover label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #volumePopover input[type="range"] {
+      accent-color: var(--rose-500);
+      width: 100%;
+    }
+
+    /* ========================================================================
+       TOAST / NOTIFICACIONES SUAVES
+       ======================================================================== */
+    #toast {
+      position: fixed;
+      top: calc(64px + var(--safe-top));
+      left: 50%;
+      transform: translate(-50%, -12px);
+      z-index: 25;
+      max-width: calc(100% - 28px);
+      background: rgba(68, 22, 36, 0.9);
+      color: #fff5f6;
+      border: 1px solid rgba(254, 205, 211, 0.45);
+      padding: 9px 16px;
+      border-radius: 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.35;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    #toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ========================================================================
+       CONTROLES TÁCTILES INFERIORES (JOYSTICK + BOTÓN INTERACTUAR)
+       ======================================================================== */
+    #mobileControls {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(16px + var(--safe-bottom));
+      z-index: 20;
+      padding: 0 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    /* Joystick Virtual */
+    #joystickBase {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 250, 245, 0.36), rgba(255, 228, 232, 0.2));
+      border: 2px solid rgba(255, 250, 245, 0.62);
+      box-shadow: 0 8px 24px rgba(25, 18, 20, 0.24), inset 0 0 18px rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      pointer-events: auto;
+      touch-action: none;
+      position: relative;
+    }
+
+    #joystickBase::after {
+      content: "✦";
+      position: absolute;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    #joystickKnob {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff5f7, #fda4af);
+      border: 2.5px solid #fff;
+      box-shadow: 0 6px 14px rgba(136, 19, 55, 0.32);
+      pointer-events: none;
+      transition: transform 0.05s linear;
+    }
+
+    /* Botón Grande "Interactuar" */
+    #interactBtn {
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.88);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 2.5px solid #fff;
+      border-radius: 26px;
+      padding: 13px 20px;
+      min-width: 148px;
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 10px 28px rgba(225, 29, 72, 0.45);
+      cursor: pointer;
+    }
+
+    #interactBtn.visible {
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+
+    #interactBtn:active {
+      transform: scale(0.94);
+    }
+
+    #interactIcon {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    /* ========================================================================
+       MODALES FLOTANTES DECORADOS
+       ======================================================================== */
+    #modalOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(34, 14, 22, 0.62);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(16px + var(--safe-top)) 14px calc(16px + var(--safe-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    #modalOverlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #modalCard {
+      width: 100%;
+      max-width: 440px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #fffdf9, #fff3f5);
+      border: 2.5px solid #f2c6d0;
+      border-radius: 26px;
+      padding: 22px 18px 20px;
+      position: relative;
+      box-shadow:
+        0 22px 60px rgba(32, 10, 20, 0.45),
+        inset 0 0 0 4px rgba(255, 255, 255, 0.8);
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: center;
+      user-select: text;
+      -webkit-user-select: text;
+      touch-action: pan-y;
+    }
+
+    #modalOverlay.open #modalCard {
+      transform: translateY(0) scale(1);
+    }
+
+    #modalCloseBtn {
+      position: sticky;
+      top: 0;
+      float: right;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--rose-200);
+      background: #fff;
+      color: var(--rose-700);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background: var(--rose-100);
+      color: var(--rose-700);
+      border: 1px solid var(--rose-200);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-badge.gold {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .modal-title {
+      margin: 2px 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.32rem;
+      line-height: 1.25;
+      color: #881337;
+      clear: both;
+    }
+
+    .modal-desc,
+    .modal-subtext,
+    .modal-story {
+      font-size: 0.91rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin: 0 0 12px;
+    }
+
+    .date-ribbon {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #9a3412;
+      background: #ffedd5;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    /* Marco Polaroid para fotos (sin recortar rostros ni detalles) */
+    .polaroid-frame {
+      background: #fff;
+      padding: 9px 9px 12px;
+      border-radius: 16px;
+      border: 1px solid #f0dbe0;
+      box-shadow: 0 8px 20px rgba(74, 24, 38, 0.12);
+      margin: 0 auto 14px;
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      max-height: 290px;
+      object-fit: contain;
+      background: #23181b;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .polaroid-caption {
+      margin: 8px 0 0;
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    /* Deseos de la Fuente */
+    .wish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .wish-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid #f2cfd5;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .wish-btn:active {
+      background: var(--rose-50);
+      transform: scale(0.98);
+    }
+
+    .custom-wish-form {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .custom-wish-form input {
+      flex: 1;
+      min-width: 0;
+      border: 1.5px solid #ebc5ce;
+      border-radius: 12px;
+      padding: 10px 11px;
+      font-size: 0.86rem;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .custom-wish-form input:focus {
+      border-color: var(--rose-500);
+    }
+
+    .wish-result {
+      background: linear-gradient(135deg, #fff1f2, #fef9c3);
+      border: 1.5px solid #fda4af;
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 0.88rem;
+      color: #881337;
+      animation: popScale 0.35s ease;
+    }
+
+    .wish-sparkle {
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    /* Botones utilitarios */
+    .btn-primary-sm,
+    .btn-primary-full,
+    .btn-soft {
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.84rem;
+      padding: 10px 14px;
+    }
+
+    .btn-primary-sm,
+    .btn-primary-full {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(225, 29, 72, 0.25);
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+
+    .btn-soft {
+      background: var(--rose-100);
+      color: var(--rose-700);
+      border: 1px solid var(--rose-200);
+    }
+
+    /* Glorieta: Tocadiscos y Minijuego */
+    .turntable-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fff;
+      border: 1.5px solid #f0cfd6;
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .vinyl-disc {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, #3f3f46 18%, #18181b 22%, #27272a 55%, #111 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .vinyl-disc.sm {
+      width: 52px;
+      height: 52px;
+    }
+
+    .vinyl-disc img {
+      width: 44%;
+      height: 44%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fb7185;
+    }
+
+    .vinyl-label {
+      width: 44%;
+      height: 44%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fb7185, #be123c);
+      border: 2px solid #fde68a;
+      color: #fff;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+    }
+
+    .vinyl-disc.sm .vinyl-label {
+      font-size: 0.7rem;
+    }
+
+    /* Contenedor para fotos que necesitan rotación -90° sin deformarse ni cortarse */
+    .photo-rot-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 290px;
+      background: #23181b;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-rot-wrap img.rot-ccw {
+      width: 75%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+      background: transparent;
+      transform: rotate(-90deg);
+    }
+
+    .carousel-stage .photo-rot-wrap {
+      height: 280px;
+      aspect-ratio: auto;
+      border-radius: 0;
+    }
+
+    .carousel-stage .photo-rot-wrap img.rot-ccw {
+      width: auto;
+      height: 100%;
+      max-width: 280px;
+    }
+
+    .treasure-union-box {
+      background: #fff;
+      border: 1.5px solid #f2cfd5;
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .treasure-union-title {
+      font-family: Georgia, serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #881337;
+      margin-bottom: 10px;
+    }
+
+    .vinyl-disc.spinning {
+      animation: spinSlow 5s linear infinite;
+    }
+
+    .track-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #881337;
+    }
+
+    .track-artist {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      margin-bottom: 7px;
+    }
+
+    .quiz-box {
+      background: #fff;
+      border: 1.5px solid #f2cfd5;
+      border-radius: 18px;
+      padding: 14px;
+      text-align: left;
+    }
+
+    .quiz-progress {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--rose-600);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .quiz-question {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      background: var(--rose-50);
+      border: 1.5px solid var(--rose-200);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .quiz-opt.correct {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #14532d;
+    }
+
+    .quiz-opt.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #7f1d1d;
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      background: #fff8f0;
+      border: 1px solid #fed7aa;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .quiz-done {
+      text-align: center;
+    }
+
+    .quiz-trophy {
+      font-size: 2.2rem;
+      margin-bottom: 4px;
+    }
+
+    /* Bancas: Pestañas, Carta y Galería deslizable */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--rose-200);
+      background: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--rose-600);
+      color: #fff;
+      border-color: var(--rose-600);
+    }
+
+    .letter-paper,
+    .final-letter-card {
+      background: #fffdf7;
+      border: 1.5px solid #edd4c8;
+      border-radius: 18px;
+      padding: 16px 15px;
+      text-align: left;
+      box-shadow: inset 0 0 24px rgba(244, 180, 190, 0.14);
+    }
+
+    .letter-paper h3,
+    .final-letter-card h3 {
+      margin: 0 0 8px;
+      font-family: Georgia, serif;
+      color: #881337;
+      text-align: center;
+    }
+
+    .letter-greeting {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      color: var(--rose-700);
+    }
+
+    .letter-paper p,
+    .final-letter-card p {
+      font-size: 0.89rem;
+      line-height: 1.58;
+      margin: 0 0 9px;
+      color: var(--ink);
+    }
+
+    .letter-sign {
+      text-align: right;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--rose-700);
+      margin-top: 10px !important;
+    }
+
+    /* Carrusel deslizable */
+    .carousel-stage {
+      position: relative;
+      background: #23181b;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .carousel-stage img {
+      width: 100%;
+      height: 280px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .car-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.88);
+      color: #881337;
+      font-size: 1.4rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .car-arrow.prev { left: 8px; }
+    .car-arrow.next { right: 8px; }
+
+    .carousel-meta {
+      padding: 2px 4px;
+    }
+
+    .car-date {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--rose-600);
+      text-transform: uppercase;
+    }
+
+    .car-title {
+      margin: 3px 0 5px;
+      font-size: 1.02rem;
+      color: #881337;
+    }
+
+    .car-desc {
+      margin: 0 0 10px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .car-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .car-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: #e9c5ce;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .car-dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: var(--rose-600);
+    }
+
+    /* Banner de desbloqueo */
+    .unlock-banner {
+      background: linear-gradient(135deg, #fef3c7, #ffe4e6);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 0.88rem;
+      color: #78350f;
+      margin-top: 8px;
+    }
+
+    .hint-small {
+      font-size: 0.8rem;
+      color: var(--rose-600);
+      margin: 4px 0 0;
+    }
+
+    /* Regalo Final: Sobre interactivo y reproductor */
+    .envelope-stage {
+      margin-bottom: 14px;
+    }
+
+    .envelope-btn {
+      width: 100%;
+      border: 2px solid #f43f5e;
+      border-radius: 20px;
+      padding: 24px 16px 18px;
+      background: linear-gradient(155deg, #fff1f2, #ffe4e6);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.2);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      background: linear-gradient(180deg, #fecdd3, rgba(254, 205, 211, 0.2));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .envelope-seal {
+      font-size: 2rem;
+      position: relative;
+      z-index: 2;
+      animation: pulseGlow 1.8s ease-in-out infinite;
+    }
+
+    .envelope-label {
+      margin-top: 6px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #881337;
+    }
+
+    .envelope-stage .final-letter-card {
+      display: none;
+    }
+
+    .envelope-stage.opened .envelope-btn {
+      display: none;
+    }
+
+    .envelope-stage.opened .final-letter-card {
+      display: block;
+      animation: popScale 0.35s ease;
+    }
+
+    .gift-player {
+      background: #fff;
+      border: 1.5px solid #f2cfd5;
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .gift-player-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 8px;
+    }
+
+    .gift-player-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: var(--rose-600);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .gift-seek-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .gift-seek-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--rose-600);
+    }
+
+    .mini-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 2px 8px;
+      margin-bottom: 4px;
+    }
+
+    .mini-thumb {
+      width: 62px;
+      height: 62px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+    }
+
+    /* Animaciones */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 8px 22px rgba(225, 29, 72, 0.42); }
+      50% { box-shadow: 0 10px 30px rgba(251, 113, 133, 0.78); }
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.92); opacity: 0.7; }
+      60% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Canvas 2D del Parque Central -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Pantalla de Inicio -->
+  <section id="startScreen">
+    <div class="start-card">
+      <div class="start-emblem">🌴⛲💖</div>
+      <div class="start-pill" id="startSubtitle">Nuestro Parque Central</div>
+      <h1 id="startTitle">Un paseo por nuestro lugar especial</h1>
+      <p id="startMessage"></p>
+      <div id="startSign"></div>
+
+      <div class="picker-section">
+        <span class="picker-label">Elige tu personaje</span>
+        <div class="picker-row">
+          <button class="chip-btn active" data-avatar="chica">👧 Chica</button>
+          <button class="chip-btn" data-avatar="chico">👦 Chico</button>
+          <button class="chip-btn" data-avatar="chibi">✨ Chibi</button>
+        </div>
+
+        <div id="chibiCustomizer" class="hidden">
+          <div class="chibi-row">
+            <span>Cabello:</span>
+            <div class="swatch-group">
+              <button class="swatch active" data-hair="#4a2c2a" style="background:#4a2c2a"></button>
+              <button class="swatch" data-hair="#1f1c1d" style="background:#1f1c1d"></button>
+              <button class="swatch" data-hair="#b45309" style="background:#b45309"></button>
+              <button class="swatch" data-hair="#db2777" style="background:#db2777"></button>
+            </div>
+          </div>
+          <div class="chibi-row">
+            <span>Ropa:</span>
+            <div class="swatch-group">
+              <button class="swatch active" data-outfit="#ec4899" style="background:#ec4899"></button>
+              <button class="swatch" data-outfit="#38bdf8" style="background:#38bdf8"></button>
+              <button class="swatch" data-outfit="#a855f7" style="background:#a855f7"></button>
+              <button class="swatch" data-outfit="#10b981" style="background:#10b981"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="picker-section">
+        <span class="picker-label">¿Quién te acompaña?</span>
+        <div class="picker-row">
+          <button class="chip-btn" data-companion="partner">❤️ Pareja</button>
+          <button class="chip-btn" data-companion="dog">🐶 Perrito</button>
+          <button class="chip-btn active" data-companion="both">💕 ¡Ambos!</button>
+        </div>
+      </div>
+
+      <button class="btn-start-main" id="btnStartMusic">
+        🎵 Comenzar paseo con música
+      </button>
+      <button class="btn-start-sub" id="btnStartSilent">
+        Entrar en silencio (activar audio después)
+      </button>
+    </div>
+  </section>
+
+  <!-- HUD Superior -->
+  <header id="hud" class="hidden">
+    <div class="hud-group">
+      <button class="hud-pill" id="heartPill" title="Toca para recibir una pista">
+        <span>💖</span>
+        <span id="heartCount">0 / 5</span>
+        <span class="hint-tag">Pista</span>
+      </button>
+    </div>
+
+    <div class="hud-group">
+      <button class="hud-icon-btn" id="ambientBtn" aria-label="Cambiar hora del día">☀️</button>
+      <button class="hud-icon-btn" id="musicToggleBtn" aria-label="Controles de música">🎵</button>
+
+      <div id="volumePopover" class="hidden">
+        <button class="btn-soft" id="muteBtn">▶️ Reproducir música</button>
+        <label>
+          Volumen
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.55" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast de pistas y avisos -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Controles Táctiles Inferiores -->
+  <div id="mobileControls" class="hidden">
+    <div id="joystickBase" aria-label="Joystick de movimiento">
+      <div id="joystickKnob"></div>
+    </div>
+
+    <button id="interactBtn" aria-label="Interactuar">
+      <span id="interactIcon">✨</span>
+      <span id="interactText">Interactuar</span>
+    </button>
+  </div>
+
+  <!-- Modal Flotante Decorado -->
+  <div id="modalOverlay" role="dialog" aria-modal="true">
+    <div id="modalCard">
+      <button id="modalCloseBtn" aria-label="Cerrar">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Scripts del videojuego (compatibles con ejecución directa local file:// y servidor web) -->
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/park-world.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
